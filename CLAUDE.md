@@ -23,8 +23,9 @@ orcaslicer-source/      ← clonato dalla CI a build time
 6. **PATCH 3** — verifica che non rimanga nessun teal nei file chiave + scan globale
 7. **PATCH 4/5** — icone e splash screen da `branding/`
 8. **PATCH 8** — binary-patch dell'EXE per colori teal residui nei dati embedded
-9. **Verifica finale** — la CI installa l'installer con `/S` sul runner e controlla i marchi;
-   se un controllo fallisce non viene pubblicato nulla
+9. **Verifica finale** — la CI installa l'installer con `/S` sul runner e controlla
+   `kentstrapper.json` ed editore; se un controllo fallisce non viene pubblicato nulla
+10. **Zip configurazione** — `scripts/build_config_zip.py` (vedi sotto)
 
 ## Marchi Kentstrapper (letti dalla FarmBoard)
 
@@ -33,9 +34,12 @@ La nostra build si riconosce da:
 
 - `resources\kentstrapper.json` nella cartella di installazione: `name`, `vendor`, `version`
   (es. `2.5.3-ks1`), `orca_version`, `ks_build`, `date`, `commit`
-- proprietà di `orca-slicer.exe` e `OrcaSlicer.dll`: CompanyName «Kentstrapper srl»,
-  FileDescription «OrcaSlicer Kentstrapper» (le DLL di terze parti restano col loro editore)
 - installer: editore «Kentstrapper srl» in «App installate» (`CPACK_PACKAGE_VENDOR`)
+
+**Tentato e tolto (2.5.3-ks1)**: CompanyName/FileDescription nelle proprietà di
+`orca-slicer.exe` e `OrcaSlicer.dll`. La build compilava, ma Windows sul runner leggeva le
+proprietà di entrambi i file come vuote (vuoto anche il FileVersion dell'exe upstream non
+modificato, che `pefile` invece legge). Da indagare su un PC Windows prima di riprovarci.
 
 **Numero build `ksN`**: sta in `branding/ks_build.txt`. Aumentarlo di 1 per ogni nuova
 release della stessa versione di Orca; tornare a 1 quando si passa a una nuova versione di Orca.

@@ -6,8 +6,6 @@ and without touching the graphics:
 
   1. resources/kentstrapper.json      -> installed as <install dir>\\resources\\kentstrapper.json
                                           (read by the FarmBoard to recognise our build)
-  2. CompanyName / FileDescription    -> orca-slicer.exe and OrcaSlicer.dll
-                                          (OrcaSlicer.dll gets a version resource it lacked)
   3. CPACK_PACKAGE_VENDOR             -> "Publisher" shown in Windows "Installed apps"
 
 Usage (from the CI workspace):
@@ -24,33 +22,7 @@ import re
 import sys
 
 COMPANY = "Kentstrapper srl"
-DESCRIPTION = "OrcaSlicer Kentstrapper"
 PRODUCT = "OrcaSlicer Kentstrapper"
-
-DLL_RC = """1 VERSIONINFO
-FILEVERSION @SLIC3R_VERSION@
-PRODUCTVERSION @SLIC3R_VERSION@
-{
- BLOCK "StringFileInfo"
- {
-  BLOCK "040904E4"
-  {
-   VALUE "CompanyName", "%(company)s"
-   VALUE "FileDescription", "%(description)s"
-   VALUE "FileVersion", "@SLIC3R_BUILD_ID@"
-   VALUE "ProductName", "@SLIC3R_APP_NAME@"
-   VALUE "ProductVersion", "@SLIC3R_BUILD_ID@"
-   VALUE "InternalName", "OrcaSlicer"
-   VALUE "LegalCopyright", ""
-   VALUE "OriginalFilename", "OrcaSlicer.dll"
-  }
- }
- BLOCK "VarFileInfo"
- {
-   VALUE "Translation", 0x409, 1252
- }
-}
-""" % {"company": COMPANY, "description": DESCRIPTION}
 
 errors = []
 
@@ -96,28 +68,10 @@ def main():
     ks_version = f"{orca_version}-ks{args.ks_build}"
     date = args.date or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 
-    msw = os.path.join(src, "src", "dev-utils", "platform", "msw")
-
-    # 2a. orca-slicer.exe version resource
-    exe_rc = os.path.join(msw, "OrcaSlicer.rc.in")
-    replace_once(exe_rc, 'VALUE "CompanyName", "SoftFever"',
-                 f'VALUE "CompanyName", "{COMPANY}"', "exe CompanyName")
-    replace_once(exe_rc, 'VALUE "FileDescription", "@SLIC3R_APP_NAME@"',
-                 f'VALUE "FileDescription", "{DESCRIPTION}"', "exe FileDescription")
-
-    # 2b. OrcaSlicer.dll version resource (upstream has none)
-    write(os.path.join(msw, "OrcaSlicerDll.rc.in"), DLL_RC)
-    src_cmake = os.path.join(src, "src", "CMakeLists.txt")
-    nl = "\r\n" if "\r\n" in read(src_cmake) else "\n"  # Windows checkouts may use CRLF
-    replace_once(
-        src_cmake,
-        "    add_library(OrcaSlicer SHARED OrcaSlicer.cpp OrcaSlicer.hpp)",
-        "    # Kentstrapper: version resource (CompanyName/FileDescription) for OrcaSlicer.dll" + nl +
-        "    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/msw/OrcaSlicerDll.rc.in"
-        " ${CMAKE_CURRENT_BINARY_DIR}/OrcaSlicerDll.rc @ONLY)" + nl +
-        "    add_library(OrcaSlicer SHARED OrcaSlicer.cpp OrcaSlicer.hpp ${CMAKE_CURRENT_BINARY_DIR}/OrcaSlicerDll.rc)",
-        "dll version resource",
-    )
+    # NOTE: CompanyName/FileDescription in orca-slicer.exe / OrcaSlicer.dll were tried in
+    # 2.5.3-ks1 and dropped: the build succeeded but Windows on the CI runner read the version
+    # info of both files as empty (it also reads FileVersion of the unmodified upstream exe as
+    # empty). Needs investigation on a real Windows PC before trying again.
 
     # 3. Installer publisher ("Installed apps" -> Publisher)
     replace_once(os.path.join(src, "CMakeLists.txt"),

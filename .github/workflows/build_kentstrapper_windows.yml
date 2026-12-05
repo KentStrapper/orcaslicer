@@ -110,9 +110,8 @@ jobs:
           python kentstrapper-patches\scripts\patch_splash.py orcaslicer-source
 
       # ── PATCH 2c: Kentstrapper identity marks ─────────────────────────────
-      # resources\kentstrapper.json (FarmBoard), CompanyName/FileDescription in
-      # orca-slicer.exe + OrcaSlicer.dll, installer Publisher. OrcaSlicer's own
-      # version number is not changed. Build number: branding/ks_build.txt.
+      # resources\kentstrapper.json (FarmBoard) and installer Publisher.
+      # OrcaSlicer's own version number is not changed. Build number: branding/ks_build.txt.
       - name: Apply Kentstrapper identity marks
         shell: pwsh
         run: |
@@ -405,12 +404,7 @@ jobs:
               Check "$where kentstrapper.json version" $info.version "${{ env.ks_ver }}"
             } else { Write-Host "FAIL $where resources\kentstrapper.json missing"; $script:fail = $true }
             foreach ($f in @("orca-slicer.exe", "OrcaSlicer.dll")) {
-              $p = Join-Path $dir $f
-              if (-not (Test-Path $p)) { Write-Host "FAIL $where $f missing"; $script:fail = $true; continue }
-              $vi = (Get-Item $p).VersionInfo
-              Check "$where $f CompanyName" $vi.CompanyName "Kentstrapper srl"
-              Check "$where $f FileDescription" $vi.FileDescription "OrcaSlicer Kentstrapper"
-              Write-Host "     $where $f FileVersion='$($vi.FileVersion)' ProductVersion='$($vi.ProductVersion)'"
+              if (-not (Test-Path (Join-Path $dir $f))) { Write-Host "FAIL $where $f missing"; $script:fail = $true }
             }
           }
 
@@ -491,7 +485,7 @@ jobs:
             ### Incluso
             - Colori arancione Kentstrapper #FF8800 in tutta la UI
             - Icona e splash screen Kentstrapper
-            - Editore "Kentstrapper srl" in App installate e nelle proprietà di orca-slicer.exe / OrcaSlicer.dll
+            - Editore "Kentstrapper srl" in App installate
           draft: false
           prerelease: false
           files: |
