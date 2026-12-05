@@ -1,0 +1,54 @@
+{
+    "bed_custom_model": "ZeroHS_bed.stl",
+    "bed_custom_texture": "immagine_piatto.png",
+    "bed_exclude_area": [],
+    "deretraction_speed": [
+        "40"
+    ],
+    "extruder_clearance_height_to_rod": "15",
+    "extruder_clearance_radius": "100",
+    "from": "User",
+    "inherits": "MyKlipper 0.4 nozzle",
+    "layer_change_gcode": "",
+    "machine_end_gcode": "END_PRINT",
+    "machine_start_gcode": "\n;INFO PROFILO B744 04 V25 16052026\n\n\nSET_PIN PIN=caselight VALUE=100 ;accendi la luce\nM104 S[nozzle_temperature_initial_layer]\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\n\nSTART_PRINT\n",
+    "min_layer_height": [
+        "0.12"
+    ],
+    "name": "B744 04 v28112026",
+    "nozzle_type": [
+        "brass"
+    ],
+    "print_host": "http://192.168.1.96",
+    "printable_area": [
+        "0x0",
+        "700x0",
+        "700x400",
+        "0x400"
+    ],
+    "printable_height": "440",
+    "printer_extruder_id": [
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "printer_settings_id": "B744 04 v28112026",
+    "retract_before_wipe": [
+        "0%"
+    ],
+    "retraction_length": [
+        "0.4"
+    ],
+    "retraction_speed": [
+        "60"
+    ],
+    "thumbnails": "48x48/PNG, 303x303/PNG",
+    "version": "1.6.0.0",
+    "z_hop": [
+        "0.2"
+    ],
+    "z_hop_types": [
+        "Auto Lift"
+    ]
+}

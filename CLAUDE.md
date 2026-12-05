@@ -41,8 +41,33 @@ La nostra build si riconosce da:
 release della stessa versione di Orca; tornare a 1 quando si passa a una nuova versione di Orca.
 
 Nomi file: installer `OrcaSlicer_Windows_Installer_V<ver>_x64.exe`, portable
-`KentstrapperSlicer_Windows_<ver>_portable.zip`. La FarmBoard legge la release più recente
+`KentstrapperSlicer_Windows_<ver>_portable.zip`, configurazione
+`KentstrapperOrca_configurazione_v<DDMMYYYY>.zip`. La FarmBoard legge la release più recente
 e verifica l'integrità con l'impronta sha256 che GitHub mostra per ogni file.
+
+## Zip della configurazione (FarmBoard)
+
+Ogni release carica `KentstrapperOrca_configurazione_v<DDMMYYYY>.zip`, costruito da
+`scripts/build_config_zip.py` a partire dalla cartella `configurazione/` del repo:
+
+- `profili/{machine,filament,process}`: .json e .info della cartella profili con la data
+  più recente in Dropbox `orcaslicer/configurazione orcaslicer/Profili Configurazioni Orca
+  Slicer/` (mai `old(non usare)`). La data (`DDMMYYYY`) sta in `configurazione/sorgente.json`
+- `piatti/`: STL e immagini di `configurazione orcaslicer/file piatti` + i piatti extra
+  usati dai profili (`ZeroHS_bed.stl`, `immagine_piatto.png`, vedi `sorgente.json`)
+- `manuali/`: solo i PDF di `configurazione orcaslicer/manuali` (niente .odt, niente zip)
+- `manifest.json`: data profili, versione Orca, versione build, piatti mancanti, elenco file
+  con dimensione e sha256
+
+Nei profili macchina `bed_custom_model` / `bed_custom_texture` contengono **solo il nome del
+file** (il percorso lo scrive la FarmBoard). Lo script lo impone e segnala i piatti mancanti.
+Il repo è pubblico: in `configurazione/` i profili sono già senza percorsi dei PC.
+
+**Aggiornare la configurazione** quando in Dropbox compare una cartella profili più recente:
+scaricare i file via Composio (Dropbox collegato), verificarli con il `content_hash` di
+Dropbox, sostituire `configurazione/`, aggiornare `profiles_date` in `sorgente.json`, poi
+`python scripts/build_config_zip.py configurazione --normalize-only` e commit. Il push su
+`main` di `configurazione/**` fa partire una nuova release (aumentare `branding/ks_build.txt`).
 
 ## Colori corporate Kentstrapper
 
@@ -100,6 +125,11 @@ Kentstrapper (colori + i fix di `StaticBox.cpp`).
 8. Prima build di prova: lanciare il workflow a mano sul branch di sviluppo con
    `create-release` = false (nessuna release). Poi push su `main` → release automatica
 9. Testare visivamente: barra superiore e sidebar devono essere **arancioni**, non verdi
+
+## Problema noto: piatto mancante
+
+`ZeroHS 0.4 DUAL` punta a `zero ht per slicer v2.stl`, che non esiste nel Dropbox: è
+elencato in `missing_bed_files` del manifest. Da chiedere a Lorenzo quale piatto usare.
 
 ## Problema noto (da sistemare)
 

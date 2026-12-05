@@ -1,0 +1,71 @@
+{
+    "bed_custom_model": "piatto zero hs-ht 100226.stl",
+    "bed_custom_texture": "immagine_piatto_zero.png",
+    "bed_exclude_area": [],
+    "deretraction_speed": [
+        "40"
+    ],
+    "emit_machine_limits_to_gcode": "0",
+    "extruder_clearance_height_to_rod": "15",
+    "extruder_clearance_radius": "100",
+    "from": "User",
+    "inherits": "MyKlipper 0.4 nozzle",
+    "layer_change_gcode": "",
+    "machine_end_gcode": "END_PRINT",
+    "machine_max_acceleration_x": [
+        "10000",
+        "20000"
+    ],
+    "machine_max_acceleration_y": [
+        "6000",
+        "20000"
+    ],
+    "machine_max_speed_x": [
+        "400",
+        "200"
+    ],
+    "machine_max_speed_y": [
+        "400",
+        "200"
+    ],
+    "machine_start_gcode": "\n;INFO PROFILO ZEROHS 0.4 v28_14092026\n\n\nSET_PIN PIN=caselight VALUE=100 ;accendi la luce\nM104 S[nozzle_temperature_initial_layer]\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\n\nSTART_PRINT\n",
+    "min_layer_height": [
+        "0.12"
+    ],
+    "name": "ZeroHS 0.4 v28112026",
+    "nozzle_type": [
+        "brass"
+    ],
+    "print_host": "http://192.168.1.96",
+    "printable_area": [
+        "0x0",
+        "320x0",
+        "320x320",
+        "0x320"
+    ],
+    "printable_height": "320",
+    "printer_extruder_id": [
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "printer_settings_id": "ZeroHS 0.4 v28112026",
+    "retract_before_wipe": [
+        "0%"
+    ],
+    "retraction_length": [
+        "0.4"
+    ],
+    "retraction_speed": [
+        "60"
+    ],
+    "thumbnails": "48x48/PNG, 303x303/PNG",
+    "version": "1.6.0.0",
+    "z_hop": [
+        "0.2"
+    ],
+    "z_hop_types": [
+        "Auto Lift"
+    ]
+}

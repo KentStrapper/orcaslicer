@@ -9,6 +9,7 @@ on:
       - 'scripts/**'
       - 'branding/**'
       - 'profiles/**'
+      - 'configurazione/**'
       - '.github/workflows/build_kentstrapper_windows.yml'
 
   workflow_dispatch:
@@ -261,7 +262,8 @@ jobs:
       - name: Include Kentstrapper profiles
         shell: pwsh
         run: |
-          $profilesSrc = "kentstrapper-patches\profiles"
+          # Same profiles as the FarmBoard configuration zip (configurazione/profili)
+          $profilesSrc = "kentstrapper-patches\configurazione\profili"
           if (-not (Test-Path $profilesSrc)) {
             Write-Host "No profiles/ folder, skipping."
             exit 0
@@ -440,6 +442,17 @@ jobs:
           if ($fail) { Write-Host "`nIdentity verification FAILED - nothing will be published"; exit 1 }
           Write-Host "`nAll identity checks passed."
 
+      # ── FarmBoard configuration zip (profili / piatti / manuali + manifest) ─
+      # Source: configurazione/ in this repo (copy of Dropbox "configurazione orcaslicer").
+      - name: Build FarmBoard configuration zip
+        shell: pwsh
+        run: |
+          $orca = (Get-Content orcaslicer-source\resources\kentstrapper.json -Raw | ConvertFrom-Json).orca_version
+          python kentstrapper-patches\scripts\build_config_zip.py kentstrapper-patches\configurazione --orca-version $orca --build-version "${{ env.ks_ver }}" --out orcaslicer-source\build
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $z = Get-ChildItem orcaslicer-source\build -Filter "KentstrapperOrca_configurazione_v*.zip" | Select-Object -First 1
+          echo "config_zip=$($z.Name)" >> $env:GITHUB_ENV
+
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
@@ -451,6 +464,12 @@ jobs:
         with:
           name: KentstrapperSlicer_Windows_${{ env.ver }}_portable
           path: orcaslicer-source/build/KentstrapperSlicer_Windows_${{ env.ver }}_portable.zip
+
+      - name: Upload configuration artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KentstrapperOrca_configurazione_${{ env.ver }}
+          path: orcaslicer-source/build/${{ env.config_zip }}
 
       - name: Create GitHub Release
         if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.create-release == true)
@@ -467,6 +486,7 @@ jobs:
             ### Download
             - **Installer** (`.exe`) — consigliato; supporta l'installazione silenziosa con `/S`
             - **Portable** (`.zip`) — nessuna installazione, decomprimi e avvia
+            - **Configurazione** (`${{ env.config_zip }}`) — profili macchina/filamento/processo, piatti e manuali PDF, con `manifest.json`
 
             ### Incluso
             - Colori arancione Kentstrapper #FF8800 in tutta la UI
@@ -477,5 +497,6 @@ jobs:
           files: |
             orcaslicer-source/build/OrcaSlicer*.exe
             orcaslicer-source/build/KentstrapperSlicer_Windows_${{ env.ver }}_portable.zip
+            orcaslicer-source/build/${{ env.config_zip }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

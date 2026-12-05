@@ -1,0 +1,16 @@
+{
+  "profiles_date": "28112026",
+  "synced": "2026-12-05",
+  "source": {
+    "profili": "Dropbox: orcaslicer/configurazione orcaslicer/Profili Configurazioni Orca Slicer/v28112026 (cartella con la data più recente, mai old(non usare))",
+    "piatti": "Dropbox: orcaslicer/configurazione orcaslicer/file piatti (STL e immagini)",
+    "manuali": "Dropbox: orcaslicer/configurazione orcaslicer/manuali (solo PDF)",
+    "piatti_extra": {
+      "ZeroHS_bed.stl": "Dropbox: Ufrasi/Pezzi Stampanti/PIATTO PER PRUSA - usato da B744 04, B744 08, B755 0.6 IDEX, MIK 0.4 DUAL EXT, MIK 0.6 DUAL EXT",
+      "immagine_piatto.png": "Dropbox: Ufrasi/Pezzi Stampanti/PIATTO PER PRUSA - identica a immagine_piatto_zero.png"
+    }
+  },
+  "known_issues": [
+    "ZeroHS 0.4 DUAL usa 'zero ht per slicer v2.stl', che non esiste nel Dropbox: da chiedere a Lorenzo"
+  ]
+}
