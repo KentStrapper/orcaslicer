@@ -19,9 +19,30 @@ orcaslicer-source/      ← clonato dalla CI a build time
    v2.5.0 il fix è già upstream e lo script non fa nulla)
 3. **PATCH 2** — `scripts/patch_colors.py` (sostituzione globale teal → arancione)
 4. **PATCH 2b** — `scripts/patch_splash.py` (splash screen)
-5. **PATCH 3** — verifica che non rimanga nessun teal nei file chiave + scan globale
-6. **PATCH 4/5** — icone e splash screen da `branding/`
-7. **PATCH 8** — binary-patch dell'EXE per colori teal residui nei dati embedded
+5. **PATCH 2c** — `scripts/patch_kentstrapper_identity.py` (marchi Kentstrapper, vedi sotto)
+6. **PATCH 3** — verifica che non rimanga nessun teal nei file chiave + scan globale
+7. **PATCH 4/5** — icone e splash screen da `branding/`
+8. **PATCH 8** — binary-patch dell'EXE per colori teal residui nei dati embedded
+9. **Verifica finale** — la CI installa l'installer con `/S` sul runner e controlla i marchi;
+   se un controllo fallisce non viene pubblicato nulla
+
+## Marchi Kentstrapper (letti dalla FarmBoard)
+
+Il numero di versione di OrcaSlicer **non si cambia** (resta quello upstream, es. 2.5.3).
+La nostra build si riconosce da:
+
+- `resources\kentstrapper.json` nella cartella di installazione: `name`, `vendor`, `version`
+  (es. `2.5.3-ks1`), `orca_version`, `ks_build`, `date`, `commit`
+- proprietà di `orca-slicer.exe` e `OrcaSlicer.dll`: CompanyName «Kentstrapper srl»,
+  FileDescription «OrcaSlicer Kentstrapper» (le DLL di terze parti restano col loro editore)
+- installer: editore «Kentstrapper srl» in «App installate» (`CPACK_PACKAGE_VENDOR`)
+
+**Numero build `ksN`**: sta in `branding/ks_build.txt`. Aumentarlo di 1 per ogni nuova
+release della stessa versione di Orca; tornare a 1 quando si passa a una nuova versione di Orca.
+
+Nomi file: installer `OrcaSlicer_Windows_Installer_V<ver>_x64.exe`, portable
+`KentstrapperSlicer_Windows_<ver>_portable.zip`. La FarmBoard legge la release più recente
+e verifica l'integrità con l'impronta sha256 che GitHub mostra per ogni file.
 
 ## Colori corporate Kentstrapper
 

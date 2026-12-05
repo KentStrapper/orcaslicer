@@ -108,6 +108,20 @@ jobs:
         run: |
           python kentstrapper-patches\scripts\patch_splash.py orcaslicer-source
 
+      # ── PATCH 2c: Kentstrapper identity marks ─────────────────────────────
+      # resources\kentstrapper.json (FarmBoard), CompanyName/FileDescription in
+      # orca-slicer.exe + OrcaSlicer.dll, installer Publisher. OrcaSlicer's own
+      # version number is not changed. Build number: branding/ks_build.txt.
+      - name: Apply Kentstrapper identity marks
+        shell: pwsh
+        run: |
+          $ks = (Get-Content kentstrapper-patches\branding\ks_build.txt -Raw).Trim()
+          $sha = "${{ github.sha }}".Substring(0, 7)
+          python kentstrapper-patches\scripts\patch_kentstrapper_identity.py orcaslicer-source --ks-build $ks --commit $sha
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $info = Get-Content orcaslicer-source\resources\kentstrapper.json -Raw | ConvertFrom-Json
+          echo "ks_ver=$($info.version)" >> $env:GITHUB_ENV
+
       # ── PATCH 3: Verify colors + full teal scan ───────────────────────────
       - name: Verify color replacement
         shell: pwsh
@@ -370,19 +384,73 @@ jobs:
       - name: Pack portable zip
         working-directory: orcaslicer-source/build
         shell: cmd
-        run: '"C:/Program Files/7-Zip/7z.exe" a -tzip KentrapperSlicer_Windows_${{ env.ver }}_portable.zip OrcaSlicer'
+        run: '"C:/Program Files/7-Zip/7z.exe" a -tzip KentstrapperSlicer_Windows_${{ env.ver }}_portable.zip OrcaSlicer'
+
+      # ── Verify identity marks + silent install (/S) before publishing ─────
+      - name: Verify Kentstrapper identity and silent install
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          $fail = $false
+          function Check($label, $actual, $expected) {
+            if ("$actual" -eq "$expected") { Write-Host "OK   $label = '$actual'" }
+            else { Write-Host "FAIL $label = '$actual' (expected '$expected')"; $script:fail = $true }
+          }
+          function Check-Tree($dir, $where) {
+            $json = Join-Path $dir "resources\kentstrapper.json"
+            if (Test-Path $json) {
+              $info = Get-Content $json -Raw | ConvertFrom-Json
+              Check "$where kentstrapper.json version" $info.version "${{ env.ks_ver }}"
+            } else { Write-Host "FAIL $where resources\kentstrapper.json missing"; $script:fail = $true }
+            foreach ($f in @("orca-slicer.exe", "OrcaSlicer.dll")) {
+              $p = Join-Path $dir $f
+              if (-not (Test-Path $p)) { Write-Host "FAIL $where $f missing"; $script:fail = $true; continue }
+              $vi = (Get-Item $p).VersionInfo
+              Check "$where $f CompanyName" $vi.CompanyName "Kentstrapper srl"
+              Check "$where $f FileDescription" $vi.FileDescription "OrcaSlicer Kentstrapper"
+              Write-Host "     $where $f FileVersion='$($vi.FileVersion)' ProductVersion='$($vi.ProductVersion)'"
+            }
+          }
+
+          Write-Host "=== Portable tree (build\OrcaSlicer) ==="
+          Check-Tree "orcaslicer-source\build\OrcaSlicer" "portable"
+
+          Write-Host "`n=== Silent install (/S) ==="
+          $inst = Get-ChildItem "orcaslicer-source\build" -Filter "OrcaSlicer*.exe" | Select-Object -First 1
+          Write-Host "Installer: $($inst.Name)"
+          $p = Start-Process -FilePath $inst.FullName -ArgumentList "/S" -Wait -PassThru
+          Check "installer /S exit code" $p.ExitCode 0
+
+          $reg = $null
+          foreach ($k in @("HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\OrcaSlicer",
+                           "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\OrcaSlicer",
+                           "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\OrcaSlicer")) {
+            if (Test-Path $k) { $reg = Get-ItemProperty $k; Write-Host "Uninstall key: $k"; break }
+          }
+          if (-not $reg) {
+            Write-Host "FAIL uninstall registry key not found (installer did not register)"; $fail = $true
+          } else {
+            Check "Installed apps Publisher" $reg.Publisher "Kentstrapper srl"
+            Write-Host "     DisplayName='$($reg.DisplayName)' DisplayVersion='$($reg.DisplayVersion)'"
+            $instDir = Split-Path ($reg.UninstallString.Trim('"')) -Parent
+            Write-Host "     Install dir: $instDir"
+            Check-Tree $instDir "installed"
+          }
+
+          if ($fail) { Write-Host "`nIdentity verification FAILED - nothing will be published"; exit 1 }
+          Write-Host "`nAll identity checks passed."
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KentrapperSlicer_Windows_${{ env.ver }}_installer
+          name: KentstrapperSlicer_Windows_${{ env.ver }}_installer
           path: orcaslicer-source/build/OrcaSlicer*.exe
 
       - name: Upload portable artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KentrapperSlicer_Windows_${{ env.ver }}_portable
-          path: orcaslicer-source/build/KentrapperSlicer_Windows_${{ env.ver }}_portable.zip
+          name: KentstrapperSlicer_Windows_${{ env.ver }}_portable
+          path: orcaslicer-source/build/KentstrapperSlicer_Windows_${{ env.ver }}_portable.zip
 
       - name: Create GitHub Release
         if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.create-release == true)
@@ -394,19 +462,20 @@ jobs:
             ## OrcaSlicer branded version by Kentstrapper — ${{ env.ver }}
 
             OrcaSlicer **v2.5.3 stabile** rebranded con i colori aziendali Kentstrapper.
+            Build Kentstrapper: **${{ env.ks_ver }}** (scritta in `resources\kentstrapper.json` nella cartella di installazione).
 
             ### Download
-            - **Installer** (`.exe`) — consigliato, include profili pre-installati
+            - **Installer** (`.exe`) — consigliato; supporta l'installazione silenziosa con `/S`
             - **Portable** (`.zip`) — nessuna installazione, decomprimi e avvia
 
             ### Incluso
             - Colori arancione Kentstrapper #FF8800 in tutta la UI
             - Icona e splash screen Kentstrapper
-            - Profili filament/machine/process pre-installati
+            - Editore "Kentstrapper srl" in App installate e nelle proprietà di orca-slicer.exe / OrcaSlicer.dll
           draft: false
           prerelease: false
           files: |
             orcaslicer-source/build/OrcaSlicer*.exe
-            orcaslicer-source/build/KentrapperSlicer_Windows_${{ env.ver }}_portable.zip
+            orcaslicer-source/build/KentstrapperSlicer_Windows_${{ env.ver }}_portable.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
