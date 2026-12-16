@@ -37,8 +37,8 @@ jobs:
         with:
           path: kentstrapper-patches
 
-      - name: Clone OrcaSlicer v2.5.3 (stable)
-        run: git clone --depth 1 --branch v2.5.3 https://github.com/SoftFever/OrcaSlicer.git orcaslicer-source
+      - name: Clone OrcaSlicer v2.5.4 (stable)
+        run: git clone --depth 1 --branch v2.5.4 https://github.com/SoftFever/OrcaSlicer.git orcaslicer-source
 
       - name: Get OrcaSlicer commit SHA (for cache key)
         id: orca_sha
@@ -474,7 +474,7 @@ jobs:
           body: |
             ## OrcaSlicer branded version by Kentstrapper — ${{ env.ver }}
 
-            OrcaSlicer **v2.5.3 stabile** rebranded con i colori aziendali Kentstrapper.
+            OrcaSlicer **v2.5.4 stabile** rebranded con i colori aziendali Kentstrapper.
             Build Kentstrapper: **${{ env.ks_ver }}** (scritta in `resources\kentstrapper.json` nella cartella di installazione).
 
             ### Download

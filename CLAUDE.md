@@ -3,7 +3,7 @@
 ## Architettura del progetto
 
 Questo repo contiene **solo le patch Kentstrapper** (non il sorgente upstream).
-La CI clona `SoftFever/OrcaSlicer v2.5.3` al momento della build e applica le patch.
+La CI clona `SoftFever/OrcaSlicer v2.5.4` al momento della build e applica le patch.
 Dalla v2.5.0 la build si fa con `build_win.bat -d` (dipendenze) e `build_win.bat -s -i`
 (slicer + install in `build/OrcaSlicer`): il vecchio `build_release_vs.bat` non esiste più.
 
@@ -29,11 +29,11 @@ orcaslicer-source/      ← clonato dalla CI a build time
 
 ## Marchi Kentstrapper (letti dalla FarmBoard)
 
-Il numero di versione di OrcaSlicer **non si cambia** (resta quello upstream, es. 2.5.3).
+Il numero di versione di OrcaSlicer **non si cambia** (resta quello upstream, es. 2.5.4).
 La nostra build si riconosce da:
 
 - `resources\kentstrapper.json` nella cartella di installazione: `name`, `vendor`, `version`
-  (es. `2.5.3-ks1`), `orca_version`, `ks_build`, `date`, `commit`
+  (es. `2.5.4-ks1`), `orca_version`, `ks_build`, `date`, `commit`
 - installer: editore «Kentstrapper srl» in «App installate» (`CPACK_PACKAGE_VENDOR`)
 
 **Tentato e tolto (2.5.3-ks1)**: CompanyName/FileDescription nelle proprietà di
