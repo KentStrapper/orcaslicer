@@ -1,9 +1,21 @@
 {
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
     "compatible_printers": [
         "MyKlipper 0.4 nozzle"
     ],
     "enable_pressure_advance": [
         "1"
+    ],
+    "fan_cooling_layer_time": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "fan_min_speed": [
+        "40"
     ],
     "filament_deretraction_speed": [
         "80"
@@ -27,7 +39,7 @@
         "80"
     ],
     "filament_settings_id": [
-        "KS PLA_FORMFUTURA_20072026_v8"
+        "KS PLA_FORMFUTURA v9 Fabberize v30122026"
     ],
     "filament_vendor": [
         "KENTSTRAPPER"
@@ -36,6 +48,9 @@
         "1"
     ],
     "from": "User",
+    "full_fan_speed_layer": [
+        "6"
+    ],
     "hot_plate_temp": [
         "60"
     ],
@@ -43,12 +58,18 @@
         "60"
     ],
     "inherits": "Bambu PLA Basic @System",
-    "name": "KS PLA_FORMFUTURA v8_28112026",
+    "name": "KS PLA_FORMFUTURA v9 Fabberize v30122026",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "225"
+    ],
     "overhang_fan_speed": [
-        "70"
+        "100"
     ],
     "overhang_fan_threshold": [
-        "95%"
+        "50%"
     ],
     "pressure_advance": [
         "0.02874"

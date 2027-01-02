@@ -1,0 +1,48 @@
+﻿PROFILI ORCASLICER KENTSTRAPPER - RACCOLTA v02012027 (2 gennaio 2027)
+
+COME LEGGERE LE DATE
+La data della cartella è quella della raccolta.
+La data nel nome di un profilo è quella della sua ultima modifica: se è più
+vecchia, il profilo non è cambiato ed è ancora quello giusto.
+
+COSA C'È
+machine   16 profili stampante
+filament  15 profili materiale
+process   29 profili di stampa
+
+COSA CAMBIA IN QUESTA RACCOLTA
+
+Nuovi (v02012027)
+- Profili di stampa per ZeroHS e per Mavis/Bold:
+    ugello 0,4: strato 0,12 - 0,16
+    ugello 0,6: strato 0,20 - 0,25 - 0,30 - 0,36
+    ugello 0,8: strato 0,30 - 0,35 - 0,40
+    ugello 1,0: strato 0,40 - 0,50 - 0,60
+- Materiale: KSASAAPOLLOX v7 (ASA ApolloX). La ventola va piano sugli strati
+  lunghi e sale su quelli brevi.
+
+Dalla raccolta precedente (v30122026)
+- Profili di stampa per ugello 0,4, strato 0,20 e 0,28, ZeroHS e Mavis/Bold.
+- Materiale: KS PLA_FORMFUTURA v9.
+
+Non cambiati (v28112026)
+- Tutti i profili stampante, gli altri 13 materiali e il profilo VERVE.
+
+STATO DELLE PROVE AL 2 GENNAIO 2027
+Da provare in stampa (finora solo affettati al computer):
+  [ ] i 24 profili di stampa v02012027
+  [ ] KSASAAPOLLOX v7
+Man mano che un profilo viene stampato e va bene, mettere la x e la data.
+
+NOTE
+- Ugello 1,0: nella raccolta non c'è ancora un profilo stampante con questo ugello.
+- PLA v9 con ugelli 0,8 e 1,0: il limite di portata è quello dell'ugello 0,4,
+  quindi la stampa non è più veloce finché non si misura la portata vera.
+
+INSTALLAZIONE
+1. Salvare il progetto aperto e chiudere OrcaSlicer.
+2. Premere Windows + R, scrivere %APPDATA%\OrcaSlicer\user e dare Invio.
+3. Aprire la cartella "default" se si usa OrcaSlicer senza account, altrimenti
+   quella con il nome lungo.
+4. Copiarci dentro le cartelle machine, filament e process di questa raccolta.
+5. Riaprire OrcaSlicer.

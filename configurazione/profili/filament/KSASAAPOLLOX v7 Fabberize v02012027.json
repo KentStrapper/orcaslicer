@@ -1,6 +1,6 @@
 {
     "close_fan_the_first_x_layers": [
-        "2"
+        "3"
     ],
     "complete_print_exhaust_fan_speed": [
         "80"
@@ -12,7 +12,7 @@
         "50"
     ],
     "fan_min_speed": [
-        "80"
+        "20"
     ],
     "filament_extruder_variant": [
         "Direct Drive Standard"
@@ -24,14 +24,14 @@
         "12.3"
     ],
     "filament_settings_id": [
-        "KSASAAPOLLOX_v6"
+        "KSASAAPOLLOX v7 Fabberize v02012027"
     ],
     "filament_vendor": [
         "FORMFUTURA"
     ],
     "from": "User",
     "full_fan_speed_layer": [
-        "2"
+        "6"
     ],
     "hot_plate_temp": [
         "75"
@@ -40,12 +40,12 @@
         "75"
     ],
     "inherits": "Generic ASA @System",
-    "name": "KSASAAPOLLOX v28112026",
+    "name": "KSASAAPOLLOX v7 Fabberize v02012027",
     "nozzle_temperature": [
         "250"
     ],
     "nozzle_temperature_initial_layer": [
-        "250"
+        "255"
     ],
     "overhang_fan_speed": [
         "95"
@@ -56,5 +56,11 @@
     "slow_down_min_speed": [
         "20"
     ],
-    "version": "1.6.0.0"
+    "version": "1.6.0.0",
+    "filament_density": [
+        "1.11"
+    ],
+    "fan_max_speed": [
+        "80"
+    ]
 }
