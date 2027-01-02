@@ -57,6 +57,8 @@ Ogni release carica `KentstrapperOrca_configurazione_v<DDMMYYYY>.zip`, costruito
 - `profili/{machine,filament,process}`: .json e .info della cartella profili con la data
   più recente in Dropbox `orcaslicer/configurazione orcaslicer/Profili Configurazioni Orca
   Slicer/` (mai `old(non usare)`). La data (`DDMMYYYY`) sta in `configurazione/sorgente.json`
+- `profili/LEGGIMI.txt`: le note della raccolta profili (il `LEGGIMI.txt` nella cartella
+  Dropbox), copiate in `configurazione/profili/` a ogni aggiornamento
 - `piatti/`: STL e immagini di `configurazione orcaslicer/file piatti` + i piatti extra
   usati dai profili (`ZeroHS_bed.stl`, `immagine_piatto.png`, vedi `sorgente.json`)
 - `manuali/`: solo i PDF di `configurazione orcaslicer/manuali` (niente .odt, niente zip)

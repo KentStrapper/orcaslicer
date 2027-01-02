@@ -5,6 +5,7 @@ Builds the FarmBoard configuration zip that ships next to the installer:
       profili/machine/   *.json *.info
       profili/filament/  *.json *.info
       profili/process/   *.json *.info
+      profili/LEGGIMI.txt  notes of the profiles collection (if present)
       piatti/            bed STL + images
       manuali/           PDF only
       manifest.json      profiles date, Orca version, build version, file list
@@ -122,6 +123,10 @@ def main():
     if args.normalize_only:
         print(f"Normalized bed paths in {cfg}/profili/machine")
     else:
+        # notes of the profiles collection (LEGGIMI.txt from Dropbox), optional
+        readme = os.path.join(cfg, "profili", "LEGGIMI.txt")
+        if os.path.isfile(readme):
+            entries.append(("profili/LEGGIMI.txt", open(readme, "rb").read()))
         for sub, exts in (("piatti", BED_EXT), ("manuali", MANUAL_EXT)):
             files = list_files(os.path.join(cfg, sub), exts)
             if not files:
